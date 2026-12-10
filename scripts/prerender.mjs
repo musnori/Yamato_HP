@@ -16,75 +16,66 @@ function escapeAttr(value) {
     .replace(/"/g, "&quot;");
 }
 
-function replaceTag(html, pattern, replacement) {
-  if (pattern.test(html)) return html.replace(pattern, replacement);
-  return html.replace("</head>", `    ${replacement}\n  </head>`);
+// 注入対象のタグを既存HTMLから全て除去する。
+// index.htmlのmetaタグは複数行に分かれているものがあり、
+// 単純な文字列一致では置換できず重複の原因になるため、
+// 属性の並びや改行に依存しないパターンで除去してから注入する。
+const MANAGED_TAG_PATTERNS = [
+  /<title>[^<]*<\/title>/g,
+  /<meta\b[^>]*\bname="description"[^>]*>/g,
+  /<meta\b[^>]*\bname="keywords"[^>]*>/g,
+  /<meta\b[^>]*\bname="robots"[^>]*>/g,
+  /<meta\b[^>]*\bname="twitter:title"[^>]*>/g,
+  /<meta\b[^>]*\bname="twitter:description"[^>]*>/g,
+  /<meta\b[^>]*\bname="twitter:image"[^>]*>/g,
+  /<link\b[^>]*\brel="canonical"[^>]*>/g,
+  /<meta\b[^>]*\bproperty="og:title"[^>]*>/g,
+  /<meta\b[^>]*\bproperty="og:description"[^>]*>/g,
+  /<meta\b[^>]*\bproperty="og:url"[^>]*>/g,
+  /<meta\b[^>]*\bproperty="og:type"[^>]*>/g,
+  /<meta\b[^>]*\bproperty="og:image"[^>]*>/g,
+];
+
+function stripManagedTags(html) {
+  let out = html;
+  for (const pattern of MANAGED_TAG_PATTERNS) {
+    out = out.replace(pattern, "");
+  }
+  return out;
 }
 
 function applySeo(html, route) {
   const seo = PAGE_SEO[route.pageKey] || PAGE_SEO.home;
   const canonical = route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
   const ogType = route.ogType || OG_DEFAULTS.type;
+  const ogImage = seo.ogImage || `${SITE_URL}/og-image.png`;
   const noindex = Boolean(route.noindex);
 
-  let out = html;
-  out = replaceTag(out, /<title>[^<]*<\/title>/, `<title>${escapeAttr(seo.title)}</title>`);
-  out = replaceTag(
-    out,
-    /<meta name="description"[^>]*>/,
-    `<meta name="description" content="${escapeAttr(seo.description)}" />`
-  );
+  const tags = [
+    `<title>${escapeAttr(seo.title)}</title>`,
+    `<meta name="description" content="${escapeAttr(seo.description)}" />`,
+  ];
   if (seo.keywords) {
-    out = replaceTag(
-      out,
-      /<meta name="keywords"[^>]*>/,
-      `<meta name="keywords" content="${escapeAttr(seo.keywords)}" />`
-    );
+    tags.push(`<meta name="keywords" content="${escapeAttr(seo.keywords)}" />`);
   }
   if (noindex) {
-    out = out.replace(/\s*<link rel="canonical"[^>]*>/, "");
-    out = replaceTag(
-      out,
-      /<meta name="robots"[^>]*>/,
-      `<meta name="robots" content="noindex" />`
-    );
+    tags.push(`<meta name="robots" content="noindex" />`);
   } else {
-    out = replaceTag(
-      out,
-      /<link rel="canonical"[^>]*>/,
-      `<link rel="canonical" href="${escapeAttr(canonical)}" />`
-    );
+    tags.push(`<link rel="canonical" href="${escapeAttr(canonical)}" />`);
   }
+  tags.push(
+    `<meta property="og:title" content="${escapeAttr(seo.title)}" />`,
+    `<meta property="og:description" content="${escapeAttr(seo.description)}" />`,
+    `<meta property="og:url" content="${escapeAttr(canonical)}" />`,
+    `<meta property="og:type" content="${escapeAttr(ogType)}" />`,
+    `<meta property="og:image" content="${escapeAttr(ogImage)}" />`,
+    `<meta name="twitter:title" content="${escapeAttr(seo.title)}" />`,
+    `<meta name="twitter:description" content="${escapeAttr(seo.description)}" />`,
+    `<meta name="twitter:image" content="${escapeAttr(ogImage)}" />`
+  );
 
-  const ogTags = [
-    ["og:title", seo.title],
-    ["og:description", seo.description],
-    ["og:url", canonical],
-    ["og:type", ogType],
-    ["og:image", seo.ogImage],
-  ];
-  for (const [property, content] of ogTags) {
-    out = replaceTag(
-      out,
-      new RegExp(`<meta property="${property}"[^>]*>`),
-      `<meta property="${property}" content="${escapeAttr(content)}" />`
-    );
-  }
-
-  const twitterTags = [
-    ["twitter:title", seo.title],
-    ["twitter:description", seo.description],
-    ["twitter:image", seo.ogImage],
-  ];
-  for (const [name, content] of twitterTags) {
-    out = replaceTag(
-      out,
-      new RegExp(`<meta name="${name}"[^>]*>`),
-      `<meta name="${name}" content="${escapeAttr(content)}" />`
-    );
-  }
-
-  return out;
+  const block = tags.map((tag) => `    ${tag}`).join("\n");
+  return stripManagedTags(html).replace("</head>", `${block}\n  </head>`);
 }
 
 function injectAppHtml(html, appHtml) {
