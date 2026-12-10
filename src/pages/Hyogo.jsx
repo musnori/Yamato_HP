@@ -4,7 +4,7 @@ import PageHeader from "../components/PageHeader";
 import ContactBand from "../components/ContactBand";
 import Section from "../components/Section";
 import SEOHead from "../components/SEOHead";
-import { BreadcrumbSchema, FAQPageSchema } from "../components/StructuredData";
+import { BreadcrumbSchema } from "../components/StructuredData";
 import {
   ChevronRight,
   MapPin,
@@ -19,33 +19,6 @@ import {
 } from "lucide-react";
 
 export default function Hyogo() {
-  const faqs = [
-    {
-      q: "小ロット対応は可能ですか？",
-      a: "はい、可能です。お客様のご要望に応じて柔軟に対応いたします。まずはお問い合わせください。"
-    },
-    {
-      q: "見積依頼の方法を教えてください",
-      a: "お問い合わせフォーム、またはお電話（079-281-0671）にて承っております。製品名・数量・用途をお知らせください。"
-    },
-    {
-      q: "納期の目安はどれくらいですか？",
-      a: "在庫品は最短即日～翌日出荷が可能です。取り寄せ品は1週間前後となります。お急ぎの場合はご相談ください。"
-    },
-    {
-      q: "対応エリアはどこまでですか？",
-      a: "兵庫県内を中心に、大阪・岡山・京都など関西エリアへ対応しております。その他の地域もご相談ください。"
-    },
-    {
-      q: "SDS（安全データシート）・MSDSは提供してもらえますか？",
-      a: "はい、すべての化学薬品に対してSDS（旧MSDS）を提供しております。製品納品時または事前にご提供可能です。"
-    },
-    {
-      q: "荷姿や梱包の相談はできますか？",
-      a: "はい、可能です。ドラム缶、一斗缶、ポリ容器など、ご要望に応じた荷姿でご提供いたします。"
-    }
-  ];
-
   const strengths = [
     {
       icon: MapPin,
@@ -73,7 +46,6 @@ export default function Hyogo() {
     <>
       <SEOHead pageKey="hyogo" />
       <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "兵庫・姫路の化学薬品供給" }]} />
-      <FAQPageSchema faqs={faqs} />
 
       <PageHeader
         title="兵庫・姫路の化学薬品供給"
@@ -112,20 +84,11 @@ export default function Hyogo() {
         </Section>
 
         <Section title="よくあるご相談">
-          <dl className="border-t border-slate-200">
-            {faqs.map((faq) => (
-              <div key={faq.q} className="border-b border-slate-200 py-4">
-                <dt className="flex items-start gap-2 text-[15px] font-bold text-slate-900">
-                  <span className="shrink-0 font-serif text-brand">Q.</span>
-                  {faq.q}
-                </dt>
-                <dd className="mt-1.5 flex items-start gap-2 text-sm leading-relaxed text-slate-700">
-                  <span className="shrink-0 font-serif font-bold text-slate-500">A.</span>
-                  {faq.a}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <p className="max-w-3xl text-[15px] leading-[1.9] text-slate-700">
+            小ロット対応、納期の目安、SDSの提供など、よくあるご相談は
+            <Link to="/faq" className="font-bold text-brand hover:underline underline-offset-4">よくある質問</Link>
+            のページにまとめています。
+          </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
             {[
               ["取扱製品一覧", "/products"],
@@ -133,6 +96,7 @@ export default function Hyogo() {
               ["サービス案内", "/services"],
               ["会社概要", "/company"],
               ["アクセス", "/access"],
+              ["よくある質問", "/faq"],
             ].map(([label, to]) => (
               <li key={to}>
                 <Link to={to} className="inline-flex items-center gap-1 text-brand hover:underline underline-offset-4">

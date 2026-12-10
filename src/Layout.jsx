@@ -290,7 +290,8 @@ export default function Layout() {
               <li><Link className="hover:text-white hover:underline" to="/company">会社概要</Link></li>
               <li><Link className="hover:text-white hover:underline" to="/access">アクセス</Link></li>
               <li><Link className="hover:text-white hover:underline" to="/contact">お問い合わせ</Link></li>
-              <li className="col-span-2"><Link className="hover:text-white hover:underline" to="/privacy">プライバシーポリシー</Link></li>
+              <li><Link className="hover:text-white hover:underline" to="/faq">よくある質問</Link></li>
+              <li><Link className="hover:text-white hover:underline" to="/privacy">プライバシーポリシー</Link></li>
             </ul>
           </div>
           <div>

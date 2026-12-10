@@ -30,6 +30,7 @@
 - [会社概要](https://yamato-chemi.co.jp/company)
 - [アクセス](https://yamato-chemi.co.jp/access)
 - [お問い合わせ](https://yamato-chemi.co.jp/contact)
+- [よくある質問](https://yamato-chemi.co.jp/faq)
 - [薬品の基礎知識](https://yamato-chemi.co.jp/knowledge)
 - [兵庫県姫路市を拠点とした化学薬品・工業薬品の供給体制](https://yamato-chemi.co.jp/hyogo)
 

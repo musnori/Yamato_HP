@@ -17,6 +17,7 @@ export const ROUTES = [
   { path: "/sustainability", pageKey: "sustainability", sitemap: { changefreq: "monthly", priority: "0.6" } },
   { path: "/privacy", pageKey: "privacy", sitemap: { changefreq: "yearly", priority: "0.3" } },
   { path: "/hyogo", pageKey: "hyogo", sitemap: { changefreq: "monthly", priority: "0.9" } },
+  { path: "/faq", pageKey: "faq", sitemap: { changefreq: "monthly", priority: "0.7" } },
   { path: "/knowledge", pageKey: "knowledgeIndex", sitemap: { changefreq: "monthly", priority: "0.8" } },
   { path: "/knowledge/sodium-hypochlorite-storage", pageKey: "knowledgeSodiumHypochloriteStorage", ogType: "article", sitemap: { changefreq: "monthly", priority: "0.7" } },
   { path: "/knowledge/sodium-hypochlorite-decomposition", pageKey: "knowledgeSodiumHypochloriteDecomposition", ogType: "article", sitemap: { changefreq: "monthly", priority: "0.7" } },
