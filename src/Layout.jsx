@@ -70,6 +70,7 @@ export default function Layout() {
     { label: "会社", path: "/company" },
     // { label: "地域活動", path: "/community" }, // 削除
     { label: "アクセス", path: "/access" },
+    { label: "よくある質問", path: "/faq" },
     { label: "お問い合わせ", path: "/contact" },
   ];
 
