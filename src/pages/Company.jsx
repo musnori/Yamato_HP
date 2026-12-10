@@ -131,7 +131,7 @@ export default function Company() {
             <div className="aspect-[16/10] w-full overflow-hidden border border-slate-200 bg-slate-100 relative">
               <iframe
                 title="大和薬品株式会社 本社の地図"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3277.635811776823!2d134.69324831518345!3d34.83226998039869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3554e20101735555%3A0x1122334455667788!2z5aSn5ZKM6IOc5ZOB5qCq5byP5Lya56S-!5e0!3m2!1sja!2sjp!4v1620000000000!5m2!1sja!2sjp"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3277.635811776823!2d134.6956322!3d34.8284058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3554e20101735555%3A0x1122334455667788!2z5aSn5ZKM6IOc5ZOB5qCq5byP5Lya56S-!5e0!3m2!1sja!2sjp!4v1620000000000!5m2!1sja!2sjp"
                 className="absolute inset-0 w-full h-full border-0"
                 allowFullScreen=""
                 loading="lazy"
