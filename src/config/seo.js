@@ -93,6 +93,12 @@ export const PAGE_SEO = {
     ogImage: `${SITE_URL}/og-image.png`,
     keywords: "サステナビリティ,環境,SDGs,姫路"
   },
+  faq: {
+    title: "よくある質問（FAQ）｜大和薬品株式会社",
+    description: "対応エリア・納期・小ロット対応・不要薬品の回収・SDS提供など、化学薬品・工業薬品の調達に関するよくある質問をまとめました。",
+    ogImage: `${SITE_URL}/og-image.png`,
+    keywords: "よくある質問,FAQ,化学薬品,工業薬品,納期,小ロット,SDS,薬品回収,姫路,兵庫"
+  },
   privacy: {
     title: "プライバシーポリシー｜大和薬品株式会社",
     description: "大和薬品株式会社のプライバシーポリシー・個人情報保護方針をご確認ください。",

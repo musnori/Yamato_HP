@@ -14,6 +14,7 @@ import Sustainability from "./pages/Sustainability";
 import Privacy from "./pages/Privacy";
 import Services from "./pages/Services";
 import Hyogo from "./pages/Hyogo";
+import Faq from "./pages/Faq";
 import NotFound from "./pages/NotFound";
 
 // 薬品の基礎知識ページ
@@ -58,6 +59,7 @@ export function AppRoutes() {
         <Route path="sustainability" element={<Sustainability />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="hyogo" element={<Hyogo />} />
+        <Route path="faq" element={<Faq />} />
 
         {/* 薬品の基礎知識カテゴリ */}
         <Route path="knowledge" element={<KnowledgeIndex />} />
