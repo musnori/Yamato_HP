@@ -52,8 +52,8 @@ export function LocalBusinessSchema() {
     })),
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 34.8322,
-      longitude: 134.695,
+      latitude: 34.8284058,
+      longitude: 134.6956322,
     },
     priceRange: "$$",
     openingHoursSpecification: [
