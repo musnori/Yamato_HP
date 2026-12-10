@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Thermometer,
   Sun,
@@ -18,7 +19,9 @@ import {
 export default function SodiumHypochloriteDecomposition() {
   return (
     <>
-      <SEOHead pageKey="knowledgeSodiumHypochloriteDecomposition" />
+      <SEOHead pageKey="knowledgeSodiumHypochloriteDecomposition" ogType="article" />
+      <ArticleSchema pageKey="knowledgeSodiumHypochloriteDecomposition" headline="次亜塩素酸ナトリウムの分解条件" url="/knowledge/sodium-hypochlorite-decomposition" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "次亜塩素酸ナトリウムの分解条件" }]} />
 
       <div className="bg-white">
         <PageHeader

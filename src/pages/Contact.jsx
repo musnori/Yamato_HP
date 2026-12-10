@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import SEOHead from "../components/SEOHead";
@@ -19,7 +19,7 @@ export default function Contact() {
     email: "",
     tel: "",
     topic: "選択してください",
-    message: subject ? `相談内容：${subject}\n` : "",
+    message: "",
     productName: "",
     productUse: "",
     quantity: "",
@@ -29,6 +29,13 @@ export default function Contact() {
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
+
+  // 初期値はプリレンダリングHTMLと一致させ、?subject= はマウント後に反映する
+  useEffect(() => {
+    if (subject) {
+      setForm((prev) => (prev.message ? prev : { ...prev, message: `相談内容：${subject}\n` }));
+    }
+  }, [subject]);
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;

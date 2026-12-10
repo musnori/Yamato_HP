@@ -3,8 +3,36 @@
 User-agent: *
 Allow: /
 
+# AIクローラー（明示的に許可）
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
 # Sitemap
 Sitemap: https://yamato-chemi.co.jp/sitemap.xml
-
-# Disallow admin or internal paths (if any)
-# Disallow: /admin/

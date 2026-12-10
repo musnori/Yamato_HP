@@ -150,14 +150,25 @@ const allCatalogItems = [...new Set([
   ...PRODUCTS.map((p) => p.name),
 ])];
 
+/* 構造化データ用：カテゴリ付き全品目（既存の分類ラベルを転記） */
+const catalogItemsWithCategory = (() => {
+  const categoryLabel = Object.fromEntries(PRODUCT_CATEGORIES.map((c) => [c.id, c.label]));
+  const byName = new Map();
+  inorganicItems.forEach((name) => byName.set(name, { name, category: "無機薬品" }));
+  organicItems.forEach((name) => byName.set(name, { name, category: "有機溶剤" }));
+  PRODUCTS.forEach((p) => byName.set(p.name, { name: p.name, category: categoryLabel[p.category] }));
+  return [...byName.values()];
+})();
+
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [openDetail, setOpenDetail] = useState(null);
 
-  const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [category, setCategory] = useState(searchParams.get("cat") || "all");
-  const [useCase, setUseCase] = useState(searchParams.get("use") || "all");
-  const [form, setForm] = useState(searchParams.get("form") || "all");
+  // 初期値はプリレンダリングHTMLと一致させるため既定値にし、URLパラメータは既存のuseEffectで同期する
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [useCase, setUseCase] = useState("all");
+  const [form, setForm] = useState("all");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchRef = useRef(null);
@@ -310,7 +321,7 @@ export default function Products() {
     <>
       <SEOHead pageKey="products" />
       <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "取扱製品" }]} />
-      <ProductCatalogSchema items={allCatalogItems} />
+      <ProductCatalogSchema items={catalogItemsWithCategory} />
 
       <PageHeader
         title="取扱製品"

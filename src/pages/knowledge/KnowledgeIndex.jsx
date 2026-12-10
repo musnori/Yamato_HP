@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { BreadcrumbSchema } from "../../components/StructuredData";
 import { BookOpen, Droplets, Snowflake, FlaskConical, Search, X, Sparkles, Flame, Beaker, ChevronRight } from "lucide-react";
 
 // 記事データ（将来的に追加しやすい構造）
@@ -137,6 +138,7 @@ export default function KnowledgeIndex() {
   return (
     <>
       <SEOHead pageKey="knowledgeIndex" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識" }]} />
 
       <PageHeader
         title="薬品の基礎知識"

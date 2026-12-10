@@ -2,6 +2,7 @@ import React from "react";
 import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 import { Phone } from "lucide-react";
 
 const activities = [
@@ -30,6 +31,7 @@ export default function Association() {
   return (
     <>
       <SEOHead pageKey="association" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "西兵庫化学薬品協同組合" }]} />
       <PageHeader
         title="西兵庫化学薬品協同組合"
         lead="地域の化学薬品供給を支えるネットワークとして、安心・安全な流通体制の維持に取り組んでいます。"

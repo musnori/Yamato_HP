@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -18,7 +19,9 @@ import {
 export default function HydrochloricAcidSafety() {
   return (
     <>
-      <SEOHead pageKey="knowledgeHydrochloricAcidSafety" />
+      <SEOHead pageKey="knowledgeHydrochloricAcidSafety" ogType="article" />
+      <ArticleSchema pageKey="knowledgeHydrochloricAcidSafety" headline="塩酸の安全な取り扱い方法" url="/knowledge/hydrochloric-acid-safety" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "塩酸の安全な取り扱い方法" }]} />
 
       <div className="bg-white">
         <PageHeader

@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Droplets,
   Snowflake,
@@ -18,7 +19,9 @@ import {
 export default function CalciumChlorideHygroscopic() {
   return (
     <>
-      <SEOHead pageKey="knowledgeCalciumChlorideHygroscopic" />
+      <SEOHead pageKey="knowledgeCalciumChlorideHygroscopic" ogType="article" />
+      <ArticleSchema pageKey="knowledgeCalciumChlorideHygroscopic" headline="塩化カルシウムの吸湿性の原因" url="/knowledge/calcium-chloride-hygroscopic" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "塩化カルシウムの吸湿性の原因" }]} />
 
       <div className="bg-white">
         <PageHeader

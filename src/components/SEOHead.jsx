@@ -5,8 +5,11 @@ import { SITE_URL, PAGE_SEO, OG_DEFAULTS } from "../config/seo";
 /**
  * SEO用のhead要素を動的に設定するコンポーネント
  * 各ページで呼び出すことで、title, meta description, canonical, OGPを設定
+ *
+ * プリレンダリング時は scripts/prerender.mjs が同じ値を静的HTMLのheadに注入する。
+ * このコンポーネントはSPA遷移時にheadを追随させる役割を担う。
  */
-export default function SEOHead({ pageKey, customTitle, customDescription, customImage }) {
+export default function SEOHead({ pageKey, customTitle, customDescription, customImage, ogType, noindex = false }) {
   const location = useLocation();
 
   useEffect(() => {
@@ -19,63 +22,72 @@ export default function SEOHead({ pageKey, customTitle, customDescription, custo
     // title設定
     document.title = title;
 
-    // meta descriptionを設定または更新
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute("content", description);
+    const setMeta = (selector, attrs) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        document.head.appendChild(el);
+      }
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      return el;
+    };
 
-    // canonical設定
-    let linkCanonical = document.querySelector('link[rel="canonical"]');
-    if (!linkCanonical) {
-      linkCanonical = document.createElement("link");
-      linkCanonical.setAttribute("rel", "canonical");
-      document.head.appendChild(linkCanonical);
+    // meta description
+    setMeta('meta[name="description"]', { name: "description", content: description });
+
+    // meta keywords
+    if (seoData.keywords) {
+      setMeta('meta[name="keywords"]', { name: "keywords", content: seoData.keywords });
     }
-    linkCanonical.setAttribute("href", canonical);
+
+    // robots（noindex指定時のみ付与し、それ以外は取り除く）
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      setMeta('meta[name="robots"]', { name: "robots", content: "noindex" });
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
+    // canonical設定（noindexページには付けない）
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if (noindex) {
+      if (linkCanonical) linkCanonical.remove();
+    } else {
+      if (!linkCanonical) {
+        linkCanonical = document.createElement("link");
+        linkCanonical.setAttribute("rel", "canonical");
+        document.head.appendChild(linkCanonical);
+      }
+      linkCanonical.setAttribute("href", canonical);
+    }
 
     // OGP設定
     const ogTags = {
       "og:title": title,
       "og:description": description,
       "og:url": canonical,
-      "og:type": OG_DEFAULTS.type,
+      "og:type": ogType || OG_DEFAULTS.type,
       "og:site_name": OG_DEFAULTS.siteName,
       "og:locale": OG_DEFAULTS.locale,
       "og:image": ogImage,
     };
 
     Object.entries(ogTags).forEach(([property, content]) => {
-      let meta = document.querySelector(`meta[property="${property}"]`);
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.setAttribute("property", property);
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute("content", content);
+      setMeta(`meta[property="${property}"]`, { property, content });
     });
 
     // Twitter Card設定
     const twitterTags = {
-      "twitter:card": "summary",
+      "twitter:card": "summary_large_image",
       "twitter:title": title,
       "twitter:description": description,
       "twitter:image": ogImage,
     };
 
     Object.entries(twitterTags).forEach(([name, content]) => {
-      let meta = document.querySelector(`meta[name="${name}"]`);
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.setAttribute("name", name);
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute("content", content);
+      setMeta(`meta[name="${name}"]`, { name, content });
     });
-  }, [pageKey, customTitle, customDescription, customImage, location.pathname]);
+  }, [pageKey, customTitle, customDescription, customImage, ogType, noindex, location.pathname]);
 
   return null;
 }

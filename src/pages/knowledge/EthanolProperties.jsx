@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Flame,
   AlertTriangle,
@@ -18,7 +19,9 @@ import {
 export default function EthanolProperties() {
   return (
     <>
-      <SEOHead pageKey="knowledgeEthanolProperties" />
+      <SEOHead pageKey="knowledgeEthanolProperties" ogType="article" />
+      <ArticleSchema pageKey="knowledgeEthanolProperties" headline="エタノールの性質と安全管理" url="/knowledge/ethanol-properties" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "エタノールの性質と安全管理" }]} />
 
       <div className="bg-white">
         <PageHeader

@@ -1,45 +1,12 @@
 // src/pages/products/Acetone.jsx
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "../../components/SEOHead";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import { ChevronLeft } from "lucide-react";
-import { BreadcrumbSchema } from "../../components/StructuredData";
-import { SITE_URL, COMPANY_INFO } from "../../config/seo";
+import { BreadcrumbSchema, ProductSchema } from "../../components/StructuredData";
 
-function ProductSchema({ name, description, url }) {
-  useEffect(() => {
-    const schema = [
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name,
-        description,
-        url: `${SITE_URL}${url}`,
-        offers: {
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          areaServed: COMPANY_INFO.areaServed.map((a) => ({ "@type": "Place", name: a })),
-          seller: { "@type": "Organization", name: COMPANY_INFO.name },
-        },
-      },
-    ];
-    let script = document.getElementById("schema-product-page");
-    if (!script) {
-      script = document.createElement("script");
-      script.id = "schema-product-page";
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(schema, null, 2);
-    return () => {
-      const el = document.getElementById("schema-product-page");
-      if (el) el.remove();
-    };
-  }, []);
-  return null;
-}
 
 export default function Acetone() {
   const breadcrumbs = [
@@ -55,7 +22,7 @@ export default function Acetone() {
       <ProductSchema
         name="アセトン"
         description="姫路・播磨・兵庫県の化学薬品専門商社 大和薬品株式会社が取り扱うアセトン。樹脂・塗料の溶媒、洗浄剤として幅広く使用。"
-        url="/products/acetone"
+        url="/products/acetone" category="有機溶剤"
       />
 
       <PageHeader
