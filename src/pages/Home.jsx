@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Section from "../components/Section";
 import ContactBand from "../components/ContactBand";
 import SEOHead from "../components/SEOHead";
-import { LocalBusinessSchema, BreadcrumbSchema, WebSiteSchema } from "../components/StructuredData";
+import { WebSiteSchema } from "../components/StructuredData";
 
 import {
   MapPin,
@@ -139,9 +139,7 @@ export default function Home() {
   return (
     <>
       <SEOHead pageKey="home" />
-      <LocalBusinessSchema />
       <WebSiteSchema />
-      <BreadcrumbSchema items={[{ name: "ホーム" }]} />
 
       <div className="bg-white text-slate-800">
         {/* ===== ファーストビュー ===== */}

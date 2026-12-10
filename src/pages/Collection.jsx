@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 
 export default function Collection() {
   useEffect(() => {
@@ -259,6 +260,7 @@ export default function Collection() {
   return (
     <>
       <SEOHead pageKey="collection" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "懐かしコレクション" }]} />
       <PageHeader
         title="懐かしコレクション"
         lead="昭和レトロからレアアイテムまで。個人のコレクションの一部をご紹介します（※一部AIを使って紹介しています）。"

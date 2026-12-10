@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -18,7 +19,9 @@ import {
 export default function PacCoagulant() {
   return (
     <>
-      <SEOHead pageKey="knowledgePacCoagulant" />
+      <SEOHead pageKey="knowledgePacCoagulant" ogType="article" />
+      <ArticleSchema pageKey="knowledgePacCoagulant" headline="PAC（ポリ塩化アルミニウム）の特性と使い方" url="/knowledge/pac-coagulant" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "PAC（ポリ塩化アルミニウム）の特性と使い方" }]} />
 
       <div className="bg-white">
         <PageHeader

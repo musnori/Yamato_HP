@@ -1,33 +1,12 @@
 // src/pages/products/SulfuricAcid.jsx
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "../../components/SEOHead";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import { ChevronLeft } from "lucide-react";
-import { BreadcrumbSchema } from "../../components/StructuredData";
-import { SITE_URL, COMPANY_INFO } from "../../config/seo";
+import { BreadcrumbSchema, ProductSchema } from "../../components/StructuredData";
 
-function ProductSchema({ name, description, url }) {
-  useEffect(() => {
-    const schema = [{
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name, description, url: `${SITE_URL}${url}`,
-      offers: {
-        "@type": "Offer",
-        availability: "https://schema.org/InStock",
-        areaServed: COMPANY_INFO.areaServed.map((a) => ({ "@type": "Place", name: a })),
-        seller: { "@type": "Organization", name: COMPANY_INFO.name },
-      },
-    }];
-    let script = document.getElementById("schema-product-page");
-    if (!script) { script = document.createElement("script"); script.id = "schema-product-page"; script.type = "application/ld+json"; document.head.appendChild(script); }
-    script.textContent = JSON.stringify(schema, null, 2);
-    return () => { const el = document.getElementById("schema-product-page"); if (el) el.remove(); };
-  }, []);
-  return null;
-}
 
 export default function SulfuricAcid() {
   const breadcrumbs = [
@@ -39,7 +18,7 @@ export default function SulfuricAcid() {
     <>
       <SEOHead pageKey="productSulfuricAcid" />
       <BreadcrumbSchema items={breadcrumbs} />
-      <ProductSchema name="硫酸" description="姫路・播磨・兵庫県の化学薬品専門商社 大和薬品株式会社が取り扱う硫酸98%（濃硫酸）。化学工業・バッテリー・水処理などに使用。" url="/products/sulfuric-acid" />
+      <ProductSchema name="硫酸" description="姫路・播磨・兵庫県の化学薬品専門商社 大和薬品株式会社が取り扱う硫酸98%（濃硫酸）。化学工業・バッテリー・水処理などに使用。" url="/products/sulfuric-acid" category="無機薬品・酸" />
 
       <PageHeader
         title="硫酸"

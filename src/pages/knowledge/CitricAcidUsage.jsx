@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Beaker,
   AlertTriangle,
@@ -18,7 +19,9 @@ import {
 export default function CitricAcidUsage() {
   return (
     <>
-      <SEOHead pageKey="knowledgeCitricAcidUsage" />
+      <SEOHead pageKey="knowledgeCitricAcidUsage" ogType="article" />
+      <ArticleSchema pageKey="knowledgeCitricAcidUsage" headline="クエン酸の特性と活用法" url="/knowledge/citric-acid-usage" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "クエン酸の特性と活用法" }]} />
 
       <div className="bg-white">
         <PageHeader

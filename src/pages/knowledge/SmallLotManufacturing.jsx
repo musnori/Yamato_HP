@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Scale,
   ClipboardCheck,
@@ -19,7 +20,9 @@ import {
 export default function SmallLotManufacturing() {
   return (
     <>
-      <SEOHead pageKey="knowledgeSmallLotManufacturing" />
+      <SEOHead pageKey="knowledgeSmallLotManufacturing" ogType="article" />
+      <ArticleSchema pageKey="knowledgeSmallLotManufacturing" headline="化学品の小ロット製造における注意点" url="/knowledge/small-lot-manufacturing" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "化学品の小ロット製造における注意点" }]} />
 
       <div className="bg-white">
         <PageHeader

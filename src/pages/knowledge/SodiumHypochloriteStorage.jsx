@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Thermometer,
   Sun,
@@ -17,7 +18,9 @@ import {
 export default function SodiumHypochloriteStorage() {
   return (
     <>
-      <SEOHead pageKey="knowledgeSodiumHypochloriteStorage" />
+      <SEOHead pageKey="knowledgeSodiumHypochloriteStorage" ogType="article" />
+      <ArticleSchema pageKey="knowledgeSodiumHypochloriteStorage" headline="次亜塩素酸ナトリウムの保存方法" url="/knowledge/sodium-hypochlorite-storage" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "次亜塩素酸ナトリウムの保存方法" }]} />
 
       <div className="bg-white">
         <PageHeader

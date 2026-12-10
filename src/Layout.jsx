@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, NavLink, useNavigate } from "react-router-do
 import PrimaryCTA from "./components/PrimaryCTA";
 import StickyMobileCTA from "./components/StickyMobileCTA";
 import { ArrowUp, ChevronRight, Phone } from "lucide-react";
+import { LocalBusinessSchema } from "./components/StructuredData";
 
 function ScrollToTopOnRouteChange() {
   const { pathname, hash } = useLocation();
@@ -82,6 +83,7 @@ export default function Layout() {
 
   return (
     <div className="flex flex-col min-h-screen font-sans">
+      <LocalBusinessSchema />
       <ScrollToTopOnRouteChange />
 
       {/* Header */}

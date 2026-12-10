@@ -4,6 +4,7 @@ import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import ContactBand from "../components/ContactBand";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 
 const groups = [
   {
@@ -48,6 +49,7 @@ export default function Sustainability() {
   return (
     <>
       <SEOHead pageKey="sustainability" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "サステナビリティ" }]} />
       <PageHeader
         title="サステナビリティ"
         lead="環境負荷低減・安全対策・地域連携に継続的に取り組み、安心できる供給体制を整えます。"

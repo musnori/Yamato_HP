@@ -1,6 +1,7 @@
 import React from "react";
 import PageHeader from "../components/PageHeader";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 
 const items = [
   {
@@ -25,6 +26,7 @@ export default function Privacy() {
   return (
     <>
       <SEOHead pageKey="privacy" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "プライバシーポリシー" }]} />
       <PageHeader title="プライバシーポリシー" lead="大和薬品株式会社は、お客様の個人情報を適切に取り扱います。" />
       <div className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">

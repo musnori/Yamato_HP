@@ -4,6 +4,7 @@ import Section from "../../components/Section";
 import PageHeader from "../../components/PageHeader";
 import ContactBand from "../../components/ContactBand";
 import SEOHead from "../../components/SEOHead";
+import { ArticleSchema, BreadcrumbSchema } from "../../components/StructuredData";
 import {
   Thermometer,
   AlertTriangle,
@@ -18,7 +19,9 @@ import {
 export default function HydrogenPeroxideHandling() {
   return (
     <>
-      <SEOHead pageKey="knowledgeHydrogenPeroxideHandling" />
+      <SEOHead pageKey="knowledgeHydrogenPeroxideHandling" ogType="article" />
+      <ArticleSchema pageKey="knowledgeHydrogenPeroxideHandling" headline="過酸化水素の取り扱いと安全管理" url="/knowledge/hydrogen-peroxide-handling" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "薬品の基礎知識", url: "/knowledge" }, { name: "過酸化水素の取り扱いと安全管理" }]} />
 
       <div className="bg-white">
         <PageHeader

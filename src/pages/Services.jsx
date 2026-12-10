@@ -4,6 +4,7 @@ import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import ContactBand from "../components/ContactBand";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 import { Check, ChevronRight } from "lucide-react";
 
 const disposalPoints = [
@@ -32,6 +33,7 @@ export default function Services() {
   return (
     <>
       <SEOHead pageKey="services" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "サービス案内" }]} />
 
       <PageHeader
         title="サービス案内"

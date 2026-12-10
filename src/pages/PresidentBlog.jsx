@@ -2,6 +2,8 @@ import React from "react";
 import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import ContactBand from "../components/ContactBand";
+import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 
 const posts = [
   {
@@ -24,6 +26,8 @@ const posts = [
 export default function PresidentBlog() {
   return (
     <>
+      <SEOHead pageKey="presidentBlog" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "社長ブログ" }]} />
       <PageHeader title="社長ブログ" lead="大和薬品の取り組みや地域への思いを、代表の言葉でお届けします。" />
       <div className="bg-white">
         <Section title="メッセージ">

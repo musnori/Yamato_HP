@@ -4,6 +4,7 @@ import { useLocation, Link, useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import SEOHead from "../components/SEOHead";
+import { BreadcrumbSchema } from "../components/StructuredData";
 import ContactBand from "../components/ContactBand";
 
 /** ========= データ ========= */
@@ -302,6 +303,7 @@ export default function Stock() {
   return (
     <>
       <SEOHead pageKey="stock" />
+      <BreadcrumbSchema items={[{ name: "ホーム", url: "/" }, { name: "取扱製品", url: "/products" }, { name: "主要在庫品" }]} />
       <PageHeader
         title="主要在庫品"
         crumbs={[{ name: "取扱製品", to: "/products" }, { name: "主要在庫品" }]}
