@@ -74,7 +74,7 @@ export default function CalciumChloride() {
             <h2 className="mb-2 text-base font-bold text-slate-900 tracking-normal">姫路・播磨地域のお客様へ</h2>
             <p className="text-slate-700 text-sm leading-relaxed">
               大和薬品株式会社は兵庫県姫路市を拠点に、播磨地域・兵庫県全域へ塩化カルシウムを供給しています。
-              用途や規格に応じて最適な製品をご提案します。SDS（安全データシート）のご提供も承ります。
+              塩化カルシウムの購入・販売価格や荷姿については、ご使用量に応じてお見積りいたします。用途や規格に応じて最適な製品をご提案しますので、まずはお問い合わせください。SDS（安全データシート）のご提供も承ります。
             </p>
           </section>
 
