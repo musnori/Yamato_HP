@@ -118,8 +118,8 @@ export function WebSiteSchema() {
 }
 
 /**
- * 製品カタログ構造化データ（ItemList + Product）
- * 価格非公開のB2B商材のため offers は付けない（価格なしoffersはGoogleに無効判定される）。
+ * 製品カタログ構造化データ（ItemList）
+ * 価格非公開のB2B商材のため Product 型は使わない（offers/review/aggregateRating のない Product はGoogleに無効判定される。2026-12-24 Search Consoleで無効202件を確認）。
  * 個別製品名をGoogleにインデックスさせ、「姫路 メタノール」等の検索に対応する。
  * items: 製品名の文字列、または { name, category } の配列
  */
@@ -140,7 +140,7 @@ export function ProductCatalogSchema({ items }) {
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "Product",
+          "@type": "Thing",
           name,
           description: `${name} - 兵庫県姫路市の大和薬品が取り扱う化学薬品。関西エリアへ迅速に供給。`,
           ...(category ? { category } : {}),
@@ -153,13 +153,13 @@ export function ProductCatalogSchema({ items }) {
 }
 
 /**
- * 個別製品ページのProduct構造化データ
- * 価格非公開のため offers は付けない。
+ * 個別製品ページの構造化データ
+ * 価格非公開のため Product 型は使わない（無効判定回避）。
  */
 export function ProductSchema({ name, description, url, category }) {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Thing",
     "@id": `${SITE_URL}${url}#product`,
     name,
     description,
