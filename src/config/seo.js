@@ -251,6 +251,18 @@ export const PAGE_SEO = {
     description: "姫路・播磨・兵庫県へ過酸化水素水35%を供給。漂白・殺菌・電子部品洗浄・排水処理に。工業用・試薬用対応。大和薬品株式会社へお問い合わせください。",
     ogImage: `${SITE_URL}/og-image.png`,
     keywords: "過酸化水素,過水,H2O2,酸化剤,漂白剤,殺菌,姫路,播磨,兵庫"
+  },
+  productCitricAcid: {
+    title: "クエン酸｜化学式C₆H₈O₇・食品添加物・工業用｜姫路の大和薬品株式会社",
+    description: "姫路・播磨・兵庫県へクエン酸（化学式C₆H₈O₇）を供給。食品添加物・洗浄・pH調整に。用途別に等級をご案内します。大和薬品株式会社へお問い合わせください。",
+    ogImage: `${SITE_URL}/og-image.png`,
+    keywords: "クエン酸,C6H8O7,食品添加物,洗浄,pH調整,姫路,播磨,兵庫"
+  },
+  productCalciumChloride: {
+    title: "塩化カルシウム｜化学式CaCl₂・乾燥剤・融雪剤｜姫路の大和薬品株式会社",
+    description: "姫路・播磨・兵庫県へ塩化カルシウム（化学式CaCl₂）を供給。乾燥剤・融雪剤・防塵剤に。大和薬品株式会社へお問い合わせください。",
+    ogImage: `${SITE_URL}/og-image.png`,
+    keywords: "塩化カルシウム,CaCl2,乾燥剤,融雪剤,防塵剤,姫路,播磨,兵庫"
   }
 };
 

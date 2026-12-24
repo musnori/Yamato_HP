@@ -38,6 +38,8 @@ export const ROUTES = [
   { path: "/products/ethanol", pageKey: "productEthanol", sitemap: { changefreq: "monthly", priority: "0.8" } },
   { path: "/products/sodium-hypochlorite", pageKey: "productSodiumHypochlorite", sitemap: { changefreq: "monthly", priority: "0.8" } },
   { path: "/products/hydrogen-peroxide", pageKey: "productHydrogenPeroxide", sitemap: { changefreq: "monthly", priority: "0.8" } },
+  { path: "/products/citric-acid", pageKey: "productCitricAcid", sitemap: { changefreq: "monthly", priority: "0.8" } },
+  { path: "/products/calcium-chloride", pageKey: "productCalciumChloride", sitemap: { changefreq: "monthly", priority: "0.8" } },
 ];
 
 // dist/404.html として出力する404ページ
