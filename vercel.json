@@ -69,16 +69,6 @@
       "permanent": true
     },
     {
-      "source": "/products/citric-acid",
-      "destination": "/knowledge/citric-acid-usage",
-      "permanent": true
-    },
-    {
-      "source": "/products/calcium-chloride",
-      "destination": "/knowledge/calcium-chloride-hygroscopic",
-      "permanent": true
-    },
-    {
       "source": "/knowledge/sodium-hypochlorite",
       "destination": "/knowledge/sodium-hypochlorite-decomposition",
       "permanent": true

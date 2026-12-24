@@ -31,6 +31,8 @@ import IsopropylAlcohol from "./pages/products/IsopropylAlcohol";
 import Ethanol from "./pages/products/Ethanol";
 import SodiumHypochlorite from "./pages/products/SodiumHypochlorite";
 import HydrogenPeroxide from "./pages/products/HydrogenPeroxide";
+import CitricAcid from "./pages/products/CitricAcid";
+import CalciumChloride from "./pages/products/CalciumChloride";
 import SodiumHypochloriteStorage from "./pages/knowledge/SodiumHypochloriteStorage";
 import SodiumHypochloriteDecomposition from "./pages/knowledge/SodiumHypochloriteDecomposition";
 import CalciumChlorideHygroscopic from "./pages/knowledge/CalciumChlorideHygroscopic";
@@ -84,6 +86,8 @@ export function AppRoutes() {
         <Route path="products/ethanol" element={<Ethanol />} />
         <Route path="products/sodium-hypochlorite" element={<SodiumHypochlorite />} />
         <Route path="products/hydrogen-peroxide" element={<HydrogenPeroxide />} />
+        <Route path="products/citric-acid" element={<CitricAcid />} />
+        <Route path="products/calcium-chloride" element={<CalciumChloride />} />
 
         {/* 古いURL (.html) 対策 */}
         <Route path="index.html" element={<Navigate to="/" replace />} />
