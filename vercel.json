@@ -67,6 +67,41 @@
       "source": "/stock.html",
       "destination": "/stock",
       "permanent": true
+    },
+    {
+      "source": "/products/citric-acid",
+      "destination": "/knowledge/citric-acid-usage",
+      "permanent": true
+    },
+    {
+      "source": "/products/calcium-chloride",
+      "destination": "/knowledge/calcium-chloride-hygroscopic",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/sodium-hypochlorite",
+      "destination": "/knowledge/sodium-hypochlorite-decomposition",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/hydrogen-peroxide",
+      "destination": "/knowledge/hydrogen-peroxide-handling",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/ethanol",
+      "destination": "/knowledge/ethanol-properties",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/citric-acid",
+      "destination": "/knowledge/citric-acid-usage",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/calcium-chloride",
+      "destination": "/knowledge/calcium-chloride-hygroscopic",
+      "permanent": true
     }
   ],
   "trailingSlash": false
